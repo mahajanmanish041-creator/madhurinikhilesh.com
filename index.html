@@ -6790,7 +6790,7 @@ window.INVITATION_DATA = {
         "qualification": "",
         "shortQualification": "",
         "englishName": "Nikhilesh",
-        "animationSplit": "N|i|K|h|i|l|e|s|h",
+        "animationSplit": "N|i|k|h|i|l|e|s|h",
         "fatherName": "Mr. Bibhishan Jagannath Mahajan",
         "motherName": "Mrs. Jyoti",
         "grandfathers": [
@@ -6812,7 +6812,7 @@ window.INVITATION_DATA = {
         "invitationBy": "Mrs. ",
         "invitationNote": "With love, invited by Mrs. Jyoti and Mr. Bibhishan Jagannath Mahajan.",
         "welcomeMessage": "Your presence and blessings will make this celebration special.",
-        "finalFamilyMessage": "The Chaudhari and Mahajan families look forward to your presence and blessings.",
+        "finalFamilyMessage": "The Mahajan and Chaudhari families look forward to your presence and blessings.",
         "brideFamilyName": "Chaudhari",
         "groomFamilyName": "Mahajan",
         "familySeparator": " & ",
@@ -7064,12 +7064,12 @@ window.INVITATION_DATA = {
           {
             "name": "Mr. Ramesh Jagannath Mahajan",
             "displayPhone": "+91 96044 43752",
-            "side": "bride"
+            "side": "groom"
           },
           {
             "name": "Mr. Rajesh Ramdhan Mahajan",
             "displayPhone": "+91 95456 06025",
-            "side": "bride"
+            "side": "groom"
           }
         ]
       },
@@ -7221,7 +7221,7 @@ window.INVITATION_DATA = {
         "invitationBy": "श्रीमती. विजया शांताराम चौधरी",
         "invitationNote": "सौ. ज्योती व श्री. बिभीषण जगन्नाथ महाजन यांच्याकडून सस्नेह निमंत्रण.",
         "welcomeMessage": "आपली उपस्थिती व शुभाशीर्वाद या आनंदसोहळ्याला विशेष बनवतील.",
-        "finalFamilyMessage": "चौधरी व महाजन परिवार आपल्या उपस्थितीची आणि शुभाशीर्वादांची आतुरतेने वाट पाहत आहे.",
+        "finalFamilyMessage": "महाजन व चौधरी परिवार आपल्या उपस्थितीची आणि शुभाशीर्वादांची आतुरतेने वाट पाहत आहे.",
         "brideFamilyName": "चौधरी",
         "groomFamilyName": "महाजन",
         "familySeparator": " व ",
@@ -7473,12 +7473,12 @@ window.INVITATION_DATA = {
           {
             "name": "श्री. रमेश जगन्नाथ महाजन",
             "displayPhone": "+91 96044 43752",
-            "side": "Groom"
+            "side": "groom"
           },
           {
             "name": "श्री. राजेश रामधन महाजन",
             "displayPhone": "+91 95456 06025",
-            "side": "Groom"
+            "side": "groom"
           }
         ]
       },
@@ -7743,7 +7743,7 @@ window.INVITATION_DATA = {
       "email": ""
     },
     "invitationSettings": {
-      "side": "bride"
+      "side": "groom"
     }
   }
 }
@@ -7836,7 +7836,7 @@ function applyInvitationDisplayOrder(){
  if(hostsCard){
   const rows={bride:hostsCard.querySelector('[data-family-parent="bride"]'),groom:hostsCard.querySelector('[data-family-parent="groom"]')};
   const invitationNote=hostsCard.querySelector('#hostsInvitationNote');
-  [rows.bride,rows.groom].forEach(row=>{if(!row)return;if(invitationNote)hostsCard.insertBefore(row,invitationNote);else hostsCard.appendChild(row);});
+  order.map(role=>rows[role]).forEach(row=>{if(!row)return;if(invitationNote)hostsCard.insertBefore(row,invitationNote);else hostsCard.appendChild(row);});
  }
  document.querySelectorAll('.finale__names [data-couple-name-slot]').forEach((el,index)=>{const role=order[index];if(!role)return;const honorific=el.querySelector('.finale__honorific'),name=el.querySelector('.finale__name');if(honorific)honorific.dataset.textKey='copy.hero.'+role+'Honorific';if(name)name.dataset.textKey=role+'.heroName';});
 }
